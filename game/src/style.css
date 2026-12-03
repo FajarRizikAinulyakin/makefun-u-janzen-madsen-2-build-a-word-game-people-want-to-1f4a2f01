@@ -1,0 +1,132 @@
+/* The Vowel Thief: an old-dictionary look — cream paper, ink text, a thief's
+   purple and the gold of the vowel purse. System fonts only, nothing fetched. */
+:root {
+  --paper: #f6efdb;
+  --paper-deep: #efe4c8;
+  --ink: #2b2620;
+  --muted: #6d6252;
+  --purple: #5b3a8e;
+  --purple-deep: #452a6e;
+  --gold: #b8860b;
+  --gold-soft: #f3d98b;
+  --green: #2e7d32;
+  --green-soft: #d9ecd9;
+  --red: #c62828;
+  --red-soft: #f6d9d9;
+  --line: #d8cba6;
+  --tile: #fffdf4;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+#app { max-width: 920px; margin: 0 auto; padding: 18px 22px 30px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* ---- masthead + HUD ---- */
+.masthead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 3px double var(--ink); padding-bottom: 12px; }
+.brand { display: flex; gap: 14px; align-items: center; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--purple); color: #fff; font-weight: 800; letter-spacing: 2px;
+  font-size: 15px; padding: 10px 12px; border-radius: 8px; transform: rotate(-2deg);
+}
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; margin: 0; line-height: 1.05; }
+.tagline { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.hud { display: flex; gap: 18px; flex-wrap: wrap; }
+.hud-item { display: flex; flex-direction: column; align-items: flex-end; min-width: 56px; }
+.hud-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.hud-item strong { font-size: 22px; line-height: 1.1; }
+.hud-item.coins strong { color: var(--gold); }
+#hud-hearts { color: var(--red); letter-spacing: 2px; }
+
+/* ---- panels ---- */
+.screen { margin-top: 20px; }
+.panel {
+  background: var(--tile); border: 1px solid var(--line); border-radius: 12px;
+  padding: 24px 28px; box-shadow: 0 2px 0 var(--line);
+}
+.story { font-family: Georgia, "Times New Roman", serif; font-size: 19px; margin: 0 0 18px; }
+.story em { color: var(--purple); }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.rule-block h2 { font-family: Georgia, "Times New Roman", serif; font-size: 20px; margin: 0 0 8px; color: var(--purple); }
+.rule-block ol { margin: 0; padding-left: 22px; }
+.rule-block li { margin-bottom: 6px; }
+.rule-block p { margin: 0 0 10px; }
+.twist { background: var(--paper-deep); border-radius: 8px; padding: 14px 16px; }
+.controls { font-size: 14px; color: var(--muted); }
+.good { color: var(--green); font-weight: 700; }
+.bad { color: var(--red); font-weight: 700; }
+.big-button {
+  display: block; margin: 22px auto 0; padding: 13px 30px; font-size: 19px; font-weight: 700;
+  background: var(--purple); color: #fff; border: none; border-radius: 10px; cursor: pointer;
+}
+.big-button:hover { background: var(--purple-deep); }
+.best { text-align: center; color: var(--muted); margin: 12px 0 0; font-size: 15px; }
+
+/* ---- play ---- */
+.play-panel { text-align: center; }
+.clue-label { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+.clue { font-family: Georgia, "Times New Roman", serif; font-size: 26px; margin: 4px 0 18px; }
+.word { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; min-height: 76px; }
+.tile {
+  width: 62px; height: 72px; display: inline-flex; align-items: center; justify-content: center;
+  font-family: Georgia, "Times New Roman", serif; font-size: 38px; font-weight: 700;
+  background: var(--paper-deep); border: 2px solid var(--line); border-radius: 8px;
+}
+.tile.blank {
+  background: var(--tile); border-style: dashed; border-color: var(--purple);
+  color: var(--purple); cursor: pointer;
+}
+.tile.blank.selected { outline: 3px solid var(--purple); outline-offset: 2px; }
+.tile.filled { color: var(--purple); background: #e9e2f5; border-style: solid; border-color: var(--purple); }
+.tile.locked { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.tile.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); animation: shake 0.3s ease-in-out; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.strikes { min-height: 24px; margin: 10px 0 0; color: var(--red); font-weight: 700; letter-spacing: 3px; font-size: 20px; }
+.message { min-height: 26px; margin: 6px 0 14px; font-size: 17px; }
+.message.good { color: var(--green); font-weight: 700; }
+.message.bad { color: var(--red); font-weight: 700; }
+.vowels { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.vowel-button {
+  width: 64px; height: 56px; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700;
+  background: var(--purple); color: #fff; border: none; border-radius: 10px; cursor: pointer;
+}
+.vowel-button:hover { background: var(--purple-deep); }
+.vowel-button:disabled { background: #b9ad97; cursor: default; }
+.actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.action-button {
+  padding: 11px 18px; font-size: 16px; font-weight: 700; border-radius: 9px; cursor: pointer;
+  background: var(--tile); color: var(--ink); border: 2px solid var(--ink);
+}
+.action-button.primary { background: var(--ink); color: #fff; }
+.action-button.danger { border-color: var(--red); color: var(--red); }
+.action-button:disabled { opacity: 0.45; cursor: default; }
+.hint { color: var(--muted); font-size: 14px; margin: 16px 0 0; }
+
+/* ---- end / pause ---- */
+.over-panel, .pause-panel { text-align: center; }
+.over-panel h2, .pause-panel h2 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; margin: 0 0 8px; color: var(--purple); }
+.stats { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; margin: 20px 0 6px; }
+.stats div { min-width: 90px; }
+.stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.stats dd { font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; margin: 2px 0 0; }
+.overlay { position: fixed; inset: 0; background: rgba(43, 38, 32, 0.55); display: flex; align-items: center; justify-content: center; margin: 0; z-index: 10; }
+.overlay .panel { width: min(560px, 90vw); }
+
+@media (max-width: 640px) {
+  .rules { grid-template-columns: 1fr; }
+  h1 { font-size: 27px; }
+  .tile { width: 44px; height: 54px; font-size: 28px; }
+  .clue { font-size: 21px; }
+}
